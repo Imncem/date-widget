@@ -1,0 +1,41 @@
+{
+  "name": "desktop-date-time-widget",
+  "version": "0.1.0",
+  "description": "Transparent frameless desktop clock widget with live day, date, month, year, and time display, drag support, single-instance startup behavior, and display repositioning.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "electron",
+    "desktop",
+    "clock",
+    "widget"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.5.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.desktop.date-time-widget",
+    "productName": "Desktop Date Time Widget",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

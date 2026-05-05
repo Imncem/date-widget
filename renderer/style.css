@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --text-main: rgba(250, 252, 255, 0.96);
+  --text-soft: rgba(238, 244, 250, 0.84);
+  --glow-strong: rgba(184, 218, 255, 0.34);
+  --glow-soft: rgba(255, 255, 255, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.clock {
+  position: relative;
+  width: min(860px, calc(100vw - 48px));
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.drag-zone {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 180px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  -webkit-app-region: drag;
+}
+
+.drag-zone:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.day,
+.date,
+.time {
+  width: 100%;
+  line-height: 1;
+  text-rendering: geometricPrecision;
+  text-shadow:
+    0 0 8px var(--glow-soft),
+    0 0 24px var(--glow-strong),
+    0 4px 18px rgba(0, 0, 0, 0.58);
+}
+
+.day {
+  font-size: clamp(58px, 10vw, 104px);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  text-transform: uppercase;
+}
+
+.date {
+  margin-top: 4px;
+  color: var(--text-soft);
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.time {
+  margin-top: 6px;
+  color: rgba(248, 251, 255, 0.9);
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
